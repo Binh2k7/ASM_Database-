@@ -80,16 +80,12 @@ namespace ASM
                         cmd.Parameters.AddWithValue("@Username", username);
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            if (!reader.Read())
+                            // Same message for unknown user, locked account and wrong password
+                            bool valid = reader.Read()
+                                         && PasswordHasher.Verify(password, reader["PasswordHash"].ToString());
+                            if (!valid)
                             {
-                                MessageBox.Show("Invalid username or account is locked!", "Error",
-                                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-                                return;
-                            }
-                            string hash = reader["PasswordHash"].ToString();
-                            if (!(hash.StartsWith("DEMO_HASH_") && password == "123"))
-                            {
-                                MessageBox.Show("Incorrect password!", "Error",
+                                MessageBox.Show("Invalid username or password.", "Error",
                                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 return;
                             }
