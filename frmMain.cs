@@ -95,6 +95,7 @@ namespace ASM
             menuPurchases.Visible = false;
             menuSuppliers.Visible = false;
             menuReports.Visible = false;
+            menuEmployees.Visible = false;
             btnQuickSale.Visible = false;
             btnNewProduct.Visible = false;
             btnQuickProducts.Visible = false;
@@ -106,6 +107,7 @@ namespace ASM
                     menuProducts.Visible = true; menuCustomers.Visible = true;
                     menuOrders.Visible = true; menuPurchases.Visible = true;
                     menuSuppliers.Visible = true; menuReports.Visible = true;
+                    menuEmployees.Visible = true;
                     btnQuickSale.Visible = true; btnNewProduct.Visible = true;
                     btnQuickProducts.Visible = true; btnQuickReports.Visible = true;
                     break;
@@ -254,6 +256,7 @@ namespace ASM
         private void menuPurchases_Click(object sender, EventArgs e) { new frmPurchases().ShowDialog(); LoadDashboard(); }
         private void menuSuppliers_Click(object sender, EventArgs e) => new frmSuppliers().ShowDialog();
         private void menuReports_Click(object sender, EventArgs e) { new frmReports().ShowDialog(); LoadDashboard(); }
+        private void menuEmployees_Click(object sender, EventArgs e) => new frmEmployees().ShowDialog();
         private void menuLogout_Click(object sender, EventArgs e) { this.Hide(); new frmLogin().Show(); }
         private void menuExit_Click(object sender, EventArgs e) => Application.Exit();
     }

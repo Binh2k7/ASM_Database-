@@ -19,6 +19,7 @@ namespace ASM
             this.menuPurchases = new System.Windows.Forms.ToolStripMenuItem();
             this.menuSuppliers = new System.Windows.Forms.ToolStripMenuItem();
             this.menuReports = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuEmployees = new System.Windows.Forms.ToolStripMenuItem();
             this.menuLogout = new System.Windows.Forms.ToolStripMenuItem();
             this.menuExit = new System.Windows.Forms.ToolStripMenuItem();
             this.lblWelcome = new System.Windows.Forms.Label();
@@ -75,7 +76,7 @@ namespace ASM
             this.menuStrip1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
                 this.menuProducts, this.menuCustomers, this.menuOrders, this.menuPurchases,
-                this.menuSuppliers, this.menuReports, this.menuLogout, this.menuExit});
+                this.menuSuppliers, this.menuReports, this.menuEmployees, this.menuLogout, this.menuExit});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Padding = new System.Windows.Forms.Padding(8, 4, 0, 4);
@@ -92,6 +93,8 @@ namespace ASM
             this.menuSuppliers.Click += new System.EventHandler(this.menuSuppliers_Click);
             this.menuReports.ForeColor = System.Drawing.Color.White; this.menuReports.Name = "menuReports"; this.menuReports.Text = "  Reports  ";
             this.menuReports.Click += new System.EventHandler(this.menuReports_Click);
+            this.menuEmployees.ForeColor = System.Drawing.Color.White; this.menuEmployees.Name = "menuEmployees"; this.menuEmployees.Text = "  Employees  ";
+            this.menuEmployees.Click += new System.EventHandler(this.menuEmployees_Click);
             this.menuLogout.ForeColor = System.Drawing.Color.White; this.menuLogout.Name = "menuLogout"; this.menuLogout.Text = "  Logout  ";
             this.menuLogout.Click += new System.EventHandler(this.menuLogout_Click);
             this.menuExit.ForeColor = System.Drawing.Color.White; this.menuExit.Name = "menuExit"; this.menuExit.Text = "  Exit  ";
@@ -227,6 +230,7 @@ namespace ASM
         private System.Windows.Forms.ToolStripMenuItem menuPurchases;
         private System.Windows.Forms.ToolStripMenuItem menuSuppliers;
         private System.Windows.Forms.ToolStripMenuItem menuReports;
+        private System.Windows.Forms.ToolStripMenuItem menuEmployees;
         private System.Windows.Forms.ToolStripMenuItem menuLogout;
         private System.Windows.Forms.ToolStripMenuItem menuExit;
         private System.Windows.Forms.Label lblWelcome;

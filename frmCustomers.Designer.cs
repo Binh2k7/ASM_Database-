@@ -25,6 +25,7 @@ namespace ASM
             this.btnAdd = new System.Windows.Forms.Button();
             this.btnUpdate = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
+            this.btnHistory = new System.Windows.Forms.Button();
             this.dgvCustomers = new System.Windows.Forms.DataGridView();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).BeginInit();
@@ -60,6 +61,7 @@ namespace ASM
             this.btnAdd.Location = new System.Drawing.Point(110, 250); this.btnAdd.Name = "btnAdd"; this.btnAdd.Size = new System.Drawing.Size(100, 36); this.btnAdd.Text = "Add"; this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             this.btnUpdate.Location = new System.Drawing.Point(220, 250); this.btnUpdate.Name = "btnUpdate"; this.btnUpdate.Size = new System.Drawing.Size(100, 36); this.btnUpdate.Text = "Edit"; this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
             this.btnDelete.Location = new System.Drawing.Point(330, 250); this.btnDelete.Name = "btnDelete"; this.btnDelete.Size = new System.Drawing.Size(100, 36); this.btnDelete.Text = "Delete"; this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            this.btnHistory.Location = new System.Drawing.Point(440, 250); this.btnHistory.Name = "btnHistory"; this.btnHistory.Size = new System.Drawing.Size(110, 36); this.btnHistory.Text = "History"; this.btnHistory.Click += new System.EventHandler(this.btnHistory_Click);
             this.dgvCustomers.AllowUserToAddRows = false;
             this.dgvCustomers.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvCustomers.Location = new System.Drawing.Point(20, 300);
@@ -69,7 +71,7 @@ namespace ASM
             this.dgvCustomers.Size = new System.Drawing.Size(860, 320);
             this.dgvCustomers.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCustomers_CellClick);
             this.ClientSize = new System.Drawing.Size(900, 640);
-            this.Controls.Add(this.dgvCustomers); this.Controls.Add(this.btnDelete); this.Controls.Add(this.btnUpdate); this.Controls.Add(this.btnAdd);
+            this.Controls.Add(this.dgvCustomers); this.Controls.Add(this.btnHistory); this.Controls.Add(this.btnDelete); this.Controls.Add(this.btnUpdate); this.Controls.Add(this.btnAdd);
             this.Controls.Add(this.txtEmail); this.Controls.Add(this.lblEmail); this.Controls.Add(this.txtAddress); this.Controls.Add(this.lblAddress);
             this.Controls.Add(this.txtPhone); this.Controls.Add(this.lblPhone); this.Controls.Add(this.txtName); this.Controls.Add(this.lblName);
             this.Controls.Add(this.panelTop);
@@ -96,6 +98,7 @@ namespace ASM
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Button btnUpdate;
         private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnHistory;
         private System.Windows.Forms.DataGridView dgvCustomers;
     }
 }

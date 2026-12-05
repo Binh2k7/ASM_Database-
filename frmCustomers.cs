@@ -22,6 +22,7 @@ namespace ASM
             UITheme.StyleTextBox(txtPhone); UITheme.StyleTextBox(txtAddress); UITheme.StyleTextBox(txtEmail);
             UITheme.StylePrimaryButton(btnAdd); UITheme.StyleSecondaryButton(btnUpdate);
             UITheme.StyleDangerButton(btnDelete); UITheme.StyleSecondaryButton(btnSearch);
+            UITheme.StyleSecondaryButton(btnHistory);
             lblTitle.Font = UITheme.FontTitle; lblTitle.ForeColor = UITheme.Primary;
             panelTop.BackColor = Color.White;
         }
@@ -84,6 +85,21 @@ namespace ASM
             txtPhone.Text = r.Cells["Phone"].Value?.ToString() ?? "";
             txtAddress.Text = r.Cells["Address"].Value?.ToString() ?? "";
             txtEmail.Text = r.Cells["Email"].Value?.ToString() ?? "";
+        }
+
+        private void btnHistory_Click(object sender, EventArgs e)
+        {
+            if (dgvCustomers.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a customer first.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            int id = Convert.ToInt32(dgvCustomers.CurrentRow.Cells["CustomerID"].Value);
+            string name = dgvCustomers.CurrentRow.Cells["CustomerName"].Value.ToString();
+            using (var frm = new frmCustomerHistory(id, name))
+            {
+                frm.ShowDialog(this);
+            }
         }
     }
 }
