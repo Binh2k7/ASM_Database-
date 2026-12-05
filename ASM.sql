@@ -113,6 +113,7 @@ CREATE TABLE dbo.OrderDetails
     ProductID     INT NOT NULL,
     Quantity      INT NOT NULL,
     UnitPrice     DECIMAL(12,2) NOT NULL,
+    CostPrice     DECIMAL(12,2) NULL,  -- filled at insert by procedure; backfilled for sample data
     Subtotal      AS (CONVERT(DECIMAL(12,2), Quantity * UnitPrice)) PERSISTED,
     CONSTRAINT PK_OrderDetails PRIMARY KEY (OrderDetailID),
     CONSTRAINT FK_OrderDetails_Orders FOREIGN KEY (OrderID) REFERENCES dbo.Orders(OrderID),
@@ -448,6 +449,18 @@ GO
 -----------------------------------------------------------
 -- CẬP NHẬT LẠI DỮ LIỆU SAU KHI INSERT
 -----------------------------------------------------------
+-- Snapshot historical cost for sample OrderDetails (from current product cost at load time)
+UPDATE od SET od.CostPrice = p.CostPrice
+FROM dbo.OrderDetails od
+INNER JOIN dbo.Products p ON od.ProductID = p.ProductID;
+GO
+
+ALTER TABLE dbo.OrderDetails ALTER COLUMN CostPrice DECIMAL(12,2) NOT NULL;
+GO
+IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = 'CK_OrderDetails_CostPrice')
+    ALTER TABLE dbo.OrderDetails ADD CONSTRAINT CK_OrderDetails_CostPrice CHECK (CostPrice >= 0);
+GO
+
 UPDATE o
 SET TotalAmount = ISNULL((SELECT SUM(od.Subtotal) FROM dbo.OrderDetails od WHERE od.OrderID = o.OrderID), 0)
 FROM dbo.Orders o;
@@ -527,8 +540,8 @@ CREATE VIEW dbo.vw_ProfitReport AS
 SELECT p.ProductID, p.ProductName,
        SUM(od.Quantity) AS QuantitySold,
        SUM(od.Subtotal) AS Revenue,
-       SUM(od.Quantity * p.CostPrice) AS ProductCost,
-       SUM(od.Subtotal) - SUM(od.Quantity * p.CostPrice) AS Profit
+       SUM(od.Quantity * od.CostPrice) AS ProductCost,   -- historical cost at sale time
+       SUM(od.Subtotal) - SUM(od.Quantity * od.CostPrice) AS Profit
 FROM dbo.OrderDetails od
 INNER JOIN dbo.Orders o ON od.OrderID = o.OrderID
 INNER JOIN dbo.Products p ON od.ProductID = p.ProductID
@@ -593,8 +606,8 @@ BEGIN
         ROLLBACK;
         THROW 50012, 'Cannot add items to a Completed or Cancelled order.', 1;
     END;
-    DECLARE @UnitPrice DECIMAL(12,2), @Stock INT;
-    SELECT @UnitPrice = UnitPrice, @Stock = StockQuantity
+    DECLARE @UnitPrice DECIMAL(12,2), @CostPrice DECIMAL(12,2), @Stock INT;
+    SELECT @UnitPrice = UnitPrice, @CostPrice = CostPrice, @Stock = StockQuantity
     FROM dbo.Products WITH (UPDLOCK, ROWLOCK)
     WHERE ProductID = @ProductID AND Status = 1;
     IF @UnitPrice IS NULL
@@ -617,8 +630,8 @@ BEGIN
         SET Quantity = Quantity + @Quantity
         WHERE OrderID = @OrderID AND ProductID = @ProductID;
     ELSE
-        INSERT INTO dbo.OrderDetails (OrderID, ProductID, Quantity, UnitPrice)
-        VALUES (@OrderID, @ProductID, @Quantity, @UnitPrice);
+        INSERT INTO dbo.OrderDetails (OrderID, ProductID, Quantity, UnitPrice, CostPrice)
+        VALUES (@OrderID, @ProductID, @Quantity, @UnitPrice, @CostPrice);
     UPDATE dbo.Products
     SET StockQuantity = StockQuantity - @Quantity
     WHERE ProductID = @ProductID;

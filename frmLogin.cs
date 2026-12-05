@@ -95,9 +95,25 @@ namespace ASM
                             CurrentUsername = username;
                             bool mustChange = Convert.ToBoolean(reader["MustChangePassword"]);
                             reader.Close();
+
+                            // Assessor requirement (M2 / VII.2): first login MUST change password
+                            // before the user can enter the main menu. Cancel returns to login.
                             if (mustChange)
-                                MessageBox.Show("First login. Please change your password later!", "Notice",
-                                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            {
+                                using (var changeForm = new frmChangePassword(CurrentEmployeeID, username))
+                                {
+                                    if (changeForm.ShowDialog(this) != DialogResult.OK || !changeForm.PasswordChanged)
+                                    {
+                                        MessageBox.Show(
+                                            "You must change your password on first login before using the system.",
+                                            "Password change required",
+                                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                        txtPassword.Clear();
+                                        return; // stay on login – do NOT open frmMain
+                                    }
+                                }
+                            }
+
                             this.Hide();
                             new frmMain().Show();
                         }
