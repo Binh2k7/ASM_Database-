@@ -14,6 +14,8 @@ namespace ASM
         {
             InitializeComponent();
             ApplyTheme();
+            AddCancelButton();
+            FormClosing += frmOrders_FormClosing;
             LoadCustomers();
             LoadProducts();
         }
@@ -29,6 +31,62 @@ namespace ASM
             panelTop.BackColor = Color.White;
             lblOrderId.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblOrderId.ForeColor = UITheme.Primary;
+        }
+
+        private void AddCancelButton()
+        {
+            var btnCancelOrder = new Button
+            {
+                Text = "Cancel Order",
+                Location = new Point(430, 480),
+                Size = new Size(115, 36),
+                Anchor = AnchorStyles.Bottom | AnchorStyles.Left
+            };
+            UITheme.StyleDangerButton(btnCancelOrder);
+            btnCancelOrder.Click += btnCancelOrder_Click;
+            Controls.Add(btnCancelOrder);
+            btnCancelOrder.BringToFront();
+        }
+
+        private void btnCancelOrder_Click(object sender, EventArgs e)
+        {
+            if (currentOrderId == 0) return;
+            if (MessageBox.Show("Cancel this order and return the items to stock?", "Confirm",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            try
+            {
+                DatabaseHelper.ExecuteNonQuery("EXEC usp_CancelOrder @OrderID",
+                    new SqlParameter("@OrderID", currentOrderId));
+                currentOrderId = 0; dgvDetails.DataSource = null;
+                lblOrderId.Text = "Order ID: ---"; lblTotal.Text = "Total: 0 VND";
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
+
+        // An unpaid order holds stock, so it must be paid or cancelled before it is left
+        private bool LeavePendingOrder()
+        {
+            if (currentOrderId == 0) return true;
+            if (MessageBox.Show("Order #" + currentOrderId + " is not paid. Cancel it and return the items to stock?",
+                    "Unpaid order", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return false;
+            try
+            {
+                DatabaseHelper.ExecuteNonQuery("EXEC usp_CancelOrder @OrderID",
+                    new SqlParameter("@OrderID", currentOrderId));
+                currentOrderId = 0; dgvDetails.DataSource = null;
+                lblOrderId.Text = "Order ID: ---"; lblTotal.Text = "Total: 0 VND";
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        private void frmOrders_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (!LeavePendingOrder()) e.Cancel = true;
         }
 
         private void LoadCustomers()
@@ -52,6 +110,7 @@ namespace ASM
 
         private void btnCreateOrder_Click(object sender, EventArgs e)
         {
+            if (!LeavePendingOrder()) return;
             try
             {
                 var pOut = new SqlParameter("@OrderID", SqlDbType.Int) { Direction = ParameterDirection.Output };

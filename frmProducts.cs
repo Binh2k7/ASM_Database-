@@ -21,6 +21,10 @@ namespace ASM
             if (!Directory.Exists(imagesFolder))
                 Directory.CreateDirectory(imagesFolder);
             ApplyTheme();
+            // Only Admin may change the catalogue; other roles can view and search
+            bool isAdmin = frmLogin.CurrentPosition == "Admin";
+            btnAdd.Visible = btnUpdate.Visible = btnDelete.Visible = isAdmin;
+            btnImportExcel.Visible = btnBrowseImage.Visible = btnRemoveImage.Visible = isAdmin;
             LoadCategories();
             LoadData();
         }
@@ -30,17 +34,21 @@ namespace ASM
             UITheme.ApplyForm(this);
             UITheme.StyleDataGridView(dgvProducts);
             UITheme.StyleTextBox(txtSearch);
+            UITheme.StyleTextBox(txtProductID);
             UITheme.StyleTextBox(txtProductName);
             UITheme.StyleTextBox(txtImagePath);
             UITheme.StyleComboBox(cboCategory);
             UITheme.StyleNumericUpDown(numUnitPrice);
             UITheme.StyleNumericUpDown(numCostPrice);
             UITheme.StyleNumericUpDown(numStock);
+            UITheme.StyleNumericUpDown(numMinPrice);
+            UITheme.StyleNumericUpDown(numMaxPrice);
             UITheme.StylePrimaryButton(btnAdd);
             UITheme.StyleSecondaryButton(btnUpdate);
             UITheme.StyleDangerButton(btnDelete);
             UITheme.StyleSecondaryButton(btnSearch);
             UITheme.StyleSecondaryButton(btnBrowseImage);
+            UITheme.StyleSecondaryButton(btnRemoveImage);
             UITheme.StyleSecondaryButton(btnImportExcel);
             UITheme.StyleSecondaryButton(btnClear);
             lblTitle.Font = UITheme.FontTitle;
@@ -58,15 +66,31 @@ namespace ASM
             cboCategory.ValueMember = "CategoryID";
         }
 
-        private void LoadData(string keyword = "")
+        private void LoadData()
         {
-            string sql = @"SELECT p.ProductID, p.ProductName, c.CategoryName, p.UnitPrice, p.CostPrice, 
-                                  p.StockQuantity, p.ImagePath
-                           FROM Products p JOIN Categories c ON p.CategoryID = c.CategoryID
-                           WHERE (@kw = '' OR p.ProductName LIKE N'%' + @kw + N'%')
-                             AND (p.Status = 1 OR p.Status IS NULL)
-                           ORDER BY p.ProductName";
-            dgvProducts.DataSource = DatabaseHelper.ExecuteQuery(sql, new SqlParameter("@kw", keyword));
+            // Initial load: all products via SP with no filters
+            SearchProducts(null, null, null, null, null);
+        }
+
+        private void SearchProducts(int? productId, string keyword, int? categoryId, decimal? minPrice, decimal? maxPrice)
+        {
+            try
+            {
+                var parameters = new System.Collections.Generic.List<SqlParameter>
+                {
+                    new SqlParameter("@Keyword", (object)keyword ?? DBNull.Value),
+                    new SqlParameter("@CategoryID", (object)categoryId ?? DBNull.Value),
+                    new SqlParameter("@ProductID", (object)productId ?? DBNull.Value),
+                    new SqlParameter("@MinPrice", (object)minPrice ?? DBNull.Value),
+                    new SqlParameter("@MaxPrice", (object)maxPrice ?? DBNull.Value)
+                };
+                string sql = @"EXEC dbo.usp_SearchProducts @Keyword, @CategoryID, @ProductID, @MinPrice, @MaxPrice";
+                dgvProducts.DataSource = DatabaseHelper.ExecuteQuery(sql, parameters.ToArray());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Search error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void ShowImage(string path)
@@ -123,7 +147,56 @@ namespace ASM
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            LoadData(txtSearch.Text.Trim());
+            int? productId = null;
+            string idText = txtProductID.Text.Trim();
+            if (!string.IsNullOrEmpty(idText))
+            {
+                if (!int.TryParse(idText, out int pid) || pid <= 0)
+                {
+                    MessageBox.Show("Invalid product ID", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                productId = pid;
+            }
+
+            decimal? minPrice = null, maxPrice = null;
+            if (numMinPrice.Value > 0) minPrice = numMinPrice.Value;
+            if (numMaxPrice.Value > 0) maxPrice = numMaxPrice.Value;
+
+            if (minPrice.HasValue && maxPrice.HasValue && minPrice.Value > maxPrice.Value)
+            {
+                MessageBox.Show("Min price cannot be greater than Max price.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string keyword = txtSearch.Text.Trim();
+            if (keyword == "") keyword = null;
+
+            int? categoryId = null;
+            // Optional: could filter by selected category in cbo if desired; leave null for name/ID/price search
+
+            SearchProducts(productId, keyword, categoryId, minPrice, maxPrice);
+        }
+
+        private void btnRemoveImage_Click(object sender, EventArgs e)
+        {
+            txtImagePath.Clear();
+            picProduct.Image = null;
+            if (selectedProductId.HasValue)
+            {
+                try
+                {
+                    DatabaseHelper.ExecuteNonQuery(
+                        "UPDATE Products SET ImagePath = NULL WHERE ProductID = @id",
+                        new SqlParameter("@id", selectedProductId.Value));
+                    MessageBox.Show("Image removed.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadData();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
 
         private void btnAdd_Click(object sender, EventArgs e)

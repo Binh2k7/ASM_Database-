@@ -10,6 +10,7 @@ namespace ASM
         public static int CurrentEmployeeID;
         public static string CurrentEmployeeName;
         public static string CurrentPosition;
+        public static bool CurrentCanViewReports;
         public static string CurrentUsername;
 
         public frmLogin()
@@ -73,7 +74,7 @@ namespace ASM
                 using (SqlConnection conn = new SqlConnection(connStr))
                 {
                     conn.Open();
-                    string query = @"SELECT EmployeeID, EmployeeName, Position, PasswordHash, MustChangePassword, IsActive
+                    string query = @"SELECT EmployeeID, EmployeeName, Position, PasswordHash, MustChangePassword, IsActive, CanViewReports
                                      FROM Employees WHERE Username = @Username AND IsActive = 1";
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
@@ -92,6 +93,7 @@ namespace ASM
                             CurrentEmployeeID = Convert.ToInt32(reader["EmployeeID"]);
                             CurrentEmployeeName = reader["EmployeeName"].ToString();
                             CurrentPosition = reader["Position"].ToString();
+                            CurrentCanViewReports = Convert.ToBoolean(reader["CanViewReports"]);
                             CurrentUsername = username;
                             bool mustChange = Convert.ToBoolean(reader["MustChangePassword"]);
                             reader.Close();

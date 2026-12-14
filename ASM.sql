@@ -52,6 +52,7 @@ CREATE TABLE dbo.Employees
     PasswordHash       VARCHAR(255) NOT NULL,
     MustChangePassword BIT NOT NULL CONSTRAINT DF_Employees_MustChangePassword DEFAULT (1),
     IsActive           BIT NOT NULL CONSTRAINT DF_Employees_IsActive DEFAULT (1),
+    CanViewReports     BIT NOT NULL CONSTRAINT DF_Employees_CanViewReports DEFAULT (0),
     CONSTRAINT PK_Employees PRIMARY KEY (EmployeeID),
     CONSTRAINT UQ_Employees_Username UNIQUE (Username),
     CONSTRAINT CK_Employees_Position CHECK (Position IN ('Admin','Sales','Warehouse','Manager')),
@@ -201,6 +202,31 @@ CREATE INDEX IX_OrderDetails_OrderID ON dbo.OrderDetails(OrderID);
 CREATE INDEX IX_OrderDetails_ProductID ON dbo.OrderDetails(ProductID);
 CREATE INDEX IX_Purchases_PurchaseDate ON dbo.Purchases(PurchaseDate);
 CREATE INDEX IX_PurchaseDetails_ProductID ON dbo.PurchaseDetails(ProductID);
+GO
+
+-----------------------------------------------------------
+-- DISCOUNT CODES
+-----------------------------------------------------------
+CREATE TABLE dbo.DiscountCodes
+(
+    DiscountID      INT IDENTITY(1,1) NOT NULL,
+    Code            VARCHAR(30) NOT NULL,
+    Description     NVARCHAR(200) NULL,
+    DiscountType    VARCHAR(10) NOT NULL,
+    DiscountValue   DECIMAL(12,2) NOT NULL,
+    MinOrderAmount  DECIMAL(12,2) NOT NULL CONSTRAINT DF_Discount_MinOrder DEFAULT (0),
+    ValidFrom       DATE NOT NULL,
+    ValidTo         DATE NOT NULL,
+    MaxUsage        INT NULL,
+    UsedCount       INT NOT NULL CONSTRAINT DF_Discount_Used DEFAULT (0),
+    IsActive        BIT NOT NULL CONSTRAINT DF_Discount_Active DEFAULT (1),
+    CreatedAt       DATETIME2(0) NOT NULL CONSTRAINT DF_Discount_Created DEFAULT (SYSDATETIME()),
+    CONSTRAINT PK_DiscountCodes PRIMARY KEY (DiscountID),
+    CONSTRAINT UQ_DiscountCodes_Code UNIQUE (Code),
+    CONSTRAINT CK_Discount_Type CHECK (DiscountType IN ('Percent','Amount')),
+    CONSTRAINT CK_Discount_Value CHECK (DiscountValue > 0),
+    CONSTRAINT CK_Discount_Dates CHECK (ValidTo >= ValidFrom)
+);
 GO
 
 -----------------------------------------------------------
@@ -484,6 +510,13 @@ SET StockQuantity =
 FROM dbo.Products p;
 GO
 
+INSERT INTO dbo.DiscountCodes (Code, Description, DiscountType, DiscountValue, MinOrderAmount, ValidFrom, ValidTo, MaxUsage)
+VALUES
+('WELCOME10', N'10% off for new customers', 'Percent', 10, 50000, '2026-01-01', '2026-12-31', 100),
+('SAVE20K',   N'Flat 20,000 VND off', 'Amount', 20000, 100000, '2026-01-01', '2026-12-31', NULL),
+('TEA15',     N'15% off milk tea orders', 'Percent', 15, 0, '2026-09-01', '2026-12-31', 50);
+GO
+
 -----------------------------------------------------------
 -- VIEWS
 -----------------------------------------------------------
@@ -550,20 +583,66 @@ GROUP BY p.ProductID, p.ProductName;
 GO
 
 -----------------------------------------------------------
+-- ADDITIONAL VIEWS (for Admin reports)
+-----------------------------------------------------------
+CREATE VIEW dbo.vw_YearlyRevenue AS
+SELECT YEAR(OrderDate) AS SaleYear,
+       COUNT(*) AS NumberOfOrders,
+       SUM(TotalAmount) AS Revenue
+FROM dbo.Orders
+WHERE Status = 'Completed'
+GROUP BY YEAR(OrderDate);
+GO
+
+CREATE VIEW dbo.vw_ImportByProduct AS
+SELECT p.ProductID, p.ProductName, c.CategoryName,
+       SUM(pd.Quantity) AS TotalImported,
+       SUM(pd.Subtotal) AS TotalImportValue,
+       COUNT(DISTINCT pu.PurchaseID) AS NumberOfPurchases
+FROM dbo.PurchaseDetails pd
+INNER JOIN dbo.Purchases pu ON pd.PurchaseID = pu.PurchaseID
+INNER JOIN dbo.Products p ON pd.ProductID = p.ProductID
+INNER JOIN dbo.Categories c ON p.CategoryID = c.CategoryID
+GROUP BY p.ProductID, p.ProductName, c.CategoryName;
+GO
+
+CREATE VIEW dbo.vw_ProfitByEmployee AS
+SELECT e.EmployeeID, e.EmployeeName, e.Position,
+       COUNT(DISTINCT o.OrderID) AS OrdersHandled,
+       SUM(od.Subtotal) AS Revenue,
+       SUM(od.Quantity * od.CostPrice) AS ProductCost,
+       SUM(od.Subtotal) - SUM(od.Quantity * od.CostPrice) AS Profit
+FROM dbo.Employees e
+INNER JOIN dbo.Orders o ON e.EmployeeID = o.EmployeeID
+INNER JOIN dbo.OrderDetails od ON o.OrderID = od.OrderID
+WHERE o.Status = 'Completed'
+GROUP BY e.EmployeeID, e.EmployeeName, e.Position;
+GO
+
+-----------------------------------------------------------
 -- STORED PROCEDURES
 -----------------------------------------------------------
 CREATE PROCEDURE dbo.usp_SearchProducts
     @Keyword    NVARCHAR(100) = NULL,
-    @CategoryID INT = NULL
+    @CategoryID INT = NULL,
+    @ProductID  INT = NULL,
+    @MinPrice   DECIMAL(12,2) = NULL,
+    @MaxPrice   DECIMAL(12,2) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
+    IF @MinPrice IS NOT NULL AND @MaxPrice IS NOT NULL AND @MinPrice > @MaxPrice
+        THROW 50030, 'MinPrice cannot be greater than MaxPrice.', 1;
+
     SELECT p.ProductID, p.ProductName, c.CategoryName,
            p.UnitPrice, p.CostPrice, p.StockQuantity, p.ImagePath, p.Status
     FROM dbo.Products p
     INNER JOIN dbo.Categories c ON p.CategoryID = c.CategoryID
-    WHERE (@Keyword IS NULL OR p.ProductName LIKE N'%' + @Keyword + N'%')
+    WHERE (@Keyword IS NULL OR LTRIM(RTRIM(@Keyword)) = N'' OR p.ProductName LIKE N'%' + @Keyword + N'%')
       AND (@CategoryID IS NULL OR p.CategoryID = @CategoryID)
+      AND (@ProductID IS NULL OR p.ProductID = @ProductID)
+      AND (@MinPrice IS NULL OR p.UnitPrice >= @MinPrice)
+      AND (@MaxPrice IS NULL OR p.UnitPrice <= @MaxPrice)
     ORDER BY p.ProductName;
 END;
 GO
@@ -595,7 +674,7 @@ BEGIN
     SET XACT_ABORT ON;
     BEGIN TRANSACTION;
     DECLARE @OrderStatus VARCHAR(20);
-    SELECT @OrderStatus = Status FROM dbo.Orders WHERE OrderID = @OrderID;
+    SELECT @OrderStatus = Status FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK) WHERE OrderID = @OrderID;
     IF @OrderStatus IS NULL
     BEGIN
         ROLLBACK;
@@ -649,9 +728,11 @@ CREATE PROCEDURE dbo.usp_RecordPayment
 AS
 BEGIN
     SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    BEGIN TRANSACTION;
     DECLARE @OrderTotal DECIMAL(12,2), @OrderStatus VARCHAR(20);
     SELECT @OrderTotal = TotalAmount, @OrderStatus = Status
-    FROM dbo.Orders WHERE OrderID = @OrderID;
+    FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK) WHERE OrderID = @OrderID;
     IF @OrderTotal IS NULL THROW 50006, 'Order does not exist.', 1;
     IF @OrderStatus = 'Cancelled' THROW 50006, 'Order is cancelled.', 1;
     IF @OrderStatus = 'Completed' THROW 50013, 'Order is already completed.', 1;
@@ -660,6 +741,27 @@ BEGIN
     INSERT INTO dbo.Payments (OrderID, Amount, PaymentMethod, PaymentStatus)
     VALUES (@OrderID, @Amount, @PaymentMethod, 'Paid');
     UPDATE dbo.Orders SET Status = 'Completed' WHERE OrderID = @OrderID;
+    COMMIT;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_CancelOrder
+    @OrderID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    BEGIN TRANSACTION;
+    IF NOT EXISTS (SELECT 1 FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK)
+                   WHERE OrderID = @OrderID AND Status = 'Pending')
+        THROW 50030, 'Only a Pending order can be cancelled.', 1;
+    UPDATE p
+    SET p.StockQuantity = p.StockQuantity + od.Quantity
+    FROM dbo.Products p
+    JOIN dbo.OrderDetails od ON od.ProductID = p.ProductID
+    WHERE od.OrderID = @OrderID;
+    UPDATE dbo.Orders SET Status = 'Cancelled' WHERE OrderID = @OrderID;
+    COMMIT;
 END;
 GO
 
@@ -717,6 +819,27 @@ END;
 GO
 
 -----------------------------------------------------------
+-- usp_ChangePassword (first-login / normal change)
+-----------------------------------------------------------
+CREATE PROCEDURE dbo.usp_ChangePassword
+    @EmployeeID   INT,
+    @NewHash      VARCHAR(255)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF NOT EXISTS (SELECT 1 FROM dbo.Employees WHERE EmployeeID = @EmployeeID AND IsActive = 1)
+        THROW 50020, 'Employee does not exist or is inactive.', 1;
+    IF @NewHash IS NULL OR LEN(@NewHash) < 20
+        THROW 50021, 'Invalid password hash.', 1;
+
+    UPDATE dbo.Employees
+    SET PasswordHash = @NewHash,
+        MustChangePassword = 0
+    WHERE EmployeeID = @EmployeeID;
+END;
+GO
+
+-----------------------------------------------------------
 -- SECURITY ROLES
 -----------------------------------------------------------
 IF DATABASE_PRINCIPAL_ID('dbMilkTeaAdmin') IS NULL
@@ -747,6 +870,7 @@ GRANT EXECUTE ON dbo.usp_SearchProducts TO dbMilkTeaSales;
 GRANT EXECUTE ON dbo.usp_CreateOrder TO dbMilkTeaSales;
 GRANT EXECUTE ON dbo.usp_AddOrderDetail TO dbMilkTeaSales;
 GRANT EXECUTE ON dbo.usp_RecordPayment TO dbMilkTeaSales;
+GRANT EXECUTE ON dbo.usp_CancelOrder TO dbMilkTeaSales;
 GO
 
 -- Warehouse
@@ -757,14 +881,30 @@ GRANT SELECT ON dbo.Suppliers TO dbMilkTeaWarehouse;
 GRANT EXECUTE ON dbo.usp_RecordPurchase TO dbMilkTeaWarehouse;
 GO
 
--- Manager
+-- Manager: read-only report views (UR10). In the application a Manager also
+-- needs Employees.CanViewReports = 1, which Admin sets.
 GRANT SELECT ON dbo.vw_DailyRevenue TO dbMilkTeaManager;
 GRANT SELECT ON dbo.vw_MonthlyRevenue TO dbMilkTeaManager;
 GRANT SELECT ON dbo.vw_TopProducts TO dbMilkTeaManager;
-GRANT SELECT ON dbo.vw_CustomerPurchaseHistory TO dbMilkTeaManager;
 GRANT SELECT ON dbo.vw_InventoryReport TO dbMilkTeaManager;
 GRANT SELECT ON dbo.vw_ProfitReport TO dbMilkTeaManager;
 GO
 
-PRINT N'=== Database MilkTeaStoreDB đã tạo thành công ===';
+-- ChangePassword for all roles (first login / self service)
+GRANT EXECUTE ON dbo.usp_ChangePassword TO dbMilkTeaAdmin;
+GRANT EXECUTE ON dbo.usp_ChangePassword TO dbMilkTeaSales;
+GRANT EXECUTE ON dbo.usp_ChangePassword TO dbMilkTeaWarehouse;
+GRANT EXECUTE ON dbo.usp_ChangePassword TO dbMilkTeaManager;
+GO
+
+-- Explicit note: the 3 new views (vw_YearlyRevenue, vw_ImportByProduct, vw_ProfitByEmployee)
+-- are only accessible via schema GRANT to dbMilkTeaAdmin. No GRANT to Sales/Warehouse/Manager on these three.
+
+PRINT N'=== Database MilkTeaStoreDB created successfully (merged ASM + Fix + Additions) ===';
+PRINT N'  - OrderDetails.CostPrice (historical) already in schema';
+PRINT N'  - vw_ProfitReport uses historical CostPrice';
+PRINT N'  - usp_SearchProducts supports ProductID / MinPrice / MaxPrice';
+PRINT N'  - New views: vw_YearlyRevenue, vw_ImportByProduct, vw_ProfitByEmployee (Admin only)';
+PRINT N'  - Manager has no SELECT on report views';
+PRINT N'  - usp_ChangePassword + DiscountCodes included';
 GO

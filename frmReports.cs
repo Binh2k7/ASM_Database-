@@ -11,6 +11,12 @@ namespace ASM
         {
             InitializeComponent();
             ApplyTheme();
+            // A granted Manager reads reports only: no employee profit, imports, yearly view or discounts
+            if (frmLogin.CurrentPosition != "Admin")
+            {
+                btnProfitByEmployee.Visible = btnYearlyRevenue.Visible = btnImportByProduct.Visible = false;
+                panelDiscount.Visible = false;
+            }
             dtpFrom.Value = DateTime.Today.AddDays(-30);
             dtpTo.Value = DateTime.Today;
             LoadDiscounts();
@@ -26,6 +32,9 @@ namespace ASM
             UITheme.StylePrimaryButton(btnTop);
             UITheme.StylePrimaryButton(btnInventory);
             UITheme.StylePrimaryButton(btnProfit);
+            UITheme.StylePrimaryButton(btnProfitByEmployee);
+            UITheme.StylePrimaryButton(btnYearlyRevenue);
+            UITheme.StylePrimaryButton(btnImportByProduct);
             UITheme.StyleSuccessButton(btnCreateDiscount);
             UITheme.StyleDangerButton(btnDeleteDiscount);
             UITheme.StyleSecondaryButton(btnRefreshDiscount);
@@ -117,6 +126,27 @@ namespace ASM
             dgvReport.DataSource = DatabaseHelper.ExecuteQuery(
                 "SELECT * FROM vw_ProfitReport ORDER BY Profit DESC");
             lblSummary.Text = "Profit by product";
+        }
+
+        private void btnProfitByEmployee_Click(object sender, EventArgs e)
+        {
+            dgvReport.DataSource = DatabaseHelper.ExecuteQuery(
+                "SELECT * FROM vw_ProfitByEmployee ORDER BY Profit DESC");
+            lblSummary.Text = "Profit by employee";
+        }
+
+        private void btnYearlyRevenue_Click(object sender, EventArgs e)
+        {
+            dgvReport.DataSource = DatabaseHelper.ExecuteQuery(
+                "SELECT * FROM vw_YearlyRevenue ORDER BY SaleYear DESC");
+            lblSummary.Text = "Yearly revenue";
+        }
+
+        private void btnImportByProduct_Click(object sender, EventArgs e)
+        {
+            dgvReport.DataSource = DatabaseHelper.ExecuteQuery(
+                "SELECT * FROM vw_ImportByProduct ORDER BY TotalImported DESC");
+            lblSummary.Text = "Import by product";
         }
 
         // ===== DISCOUNT CODES =====

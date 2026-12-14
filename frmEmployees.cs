@@ -10,6 +10,13 @@ namespace ASM
         public frmEmployees()
         {
             InitializeComponent();
+            // Only Admin may manage employees
+            if (frmLogin.CurrentPosition != "Admin")
+            {
+                MessageBox.Show("Access Denied", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Load += (s, e) => Close();
+                return;
+            }
             ApplyTheme();
             LoadPositions();
             LoadData();
@@ -104,6 +111,13 @@ namespace ASM
             if (string.IsNullOrWhiteSpace(txtName.Text) || string.IsNullOrWhiteSpace(txtUsername.Text) || cboPosition.SelectedItem == null)
             {
                 MessageBox.Show("Name, Username and Position are required!", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Cannot deactivate your own account via Update
+            if (id == frmLogin.CurrentEmployeeID && !chkActive.Checked)
+            {
+                MessageBox.Show("You cannot deactivate your own account!", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

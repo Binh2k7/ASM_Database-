@@ -21,6 +21,9 @@ namespace ASM
             this.btnTop = new System.Windows.Forms.Button();
             this.btnInventory = new System.Windows.Forms.Button();
             this.btnProfit = new System.Windows.Forms.Button();
+            this.btnProfitByEmployee = new System.Windows.Forms.Button();
+            this.btnYearlyRevenue = new System.Windows.Forms.Button();
+            this.btnImportByProduct = new System.Windows.Forms.Button();
             this.lblSummary = new System.Windows.Forms.Label();
             this.dgvReport = new System.Windows.Forms.DataGridView();
             this.panelDiscount = new System.Windows.Forms.Panel();
@@ -65,11 +68,14 @@ namespace ASM
             this.panelTop.Controls.Add(this.btnTop);
             this.panelTop.Controls.Add(this.btnInventory);
             this.panelTop.Controls.Add(this.btnProfit);
+            this.panelTop.Controls.Add(this.btnProfitByEmployee);
+            this.panelTop.Controls.Add(this.btnYearlyRevenue);
+            this.panelTop.Controls.Add(this.btnImportByProduct);
             this.panelTop.Controls.Add(this.lblSummary);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1100, 120);
+            this.panelTop.Size = new System.Drawing.Size(1100, 140);
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(194, 124, 91);
@@ -92,6 +98,12 @@ namespace ASM
             this.btnInventory.Text = "Inventory"; this.btnInventory.Click += new System.EventHandler(this.btnInventory_Click);
             this.btnProfit.Location = new System.Drawing.Point(620, 50); this.btnProfit.Name = "btnProfit"; this.btnProfit.Size = new System.Drawing.Size(130, 36);
             this.btnProfit.Text = "Profit"; this.btnProfit.Click += new System.EventHandler(this.btnProfit_Click);
+            this.btnProfitByEmployee.Location = new System.Drawing.Point(20, 95); this.btnProfitByEmployee.Name = "btnProfitByEmployee"; this.btnProfitByEmployee.Size = new System.Drawing.Size(160, 36);
+            this.btnProfitByEmployee.Text = "Profit by employee"; this.btnProfitByEmployee.Click += new System.EventHandler(this.btnProfitByEmployee_Click);
+            this.btnYearlyRevenue.Location = new System.Drawing.Point(190, 95); this.btnYearlyRevenue.Name = "btnYearlyRevenue"; this.btnYearlyRevenue.Size = new System.Drawing.Size(150, 36);
+            this.btnYearlyRevenue.Text = "Yearly revenue"; this.btnYearlyRevenue.Click += new System.EventHandler(this.btnYearlyRevenue_Click);
+            this.btnImportByProduct.Location = new System.Drawing.Point(350, 95); this.btnImportByProduct.Name = "btnImportByProduct"; this.btnImportByProduct.Size = new System.Drawing.Size(160, 36);
+            this.btnImportByProduct.Text = "Import by product"; this.btnImportByProduct.Click += new System.EventHandler(this.btnImportByProduct_Click);
             this.lblSummary.AutoSize = true; this.lblSummary.Location = new System.Drawing.Point(20, 95);
             this.lblSummary.Name = "lblSummary"; this.lblSummary.Size = new System.Drawing.Size(500, 15);
             this.lblSummary.ForeColor = System.Drawing.Color.FromArgb(120, 110, 100);
@@ -198,6 +210,9 @@ namespace ASM
         private System.Windows.Forms.Button btnTop;
         private System.Windows.Forms.Button btnInventory;
         private System.Windows.Forms.Button btnProfit;
+        private System.Windows.Forms.Button btnProfitByEmployee;
+        private System.Windows.Forms.Button btnYearlyRevenue;
+        private System.Windows.Forms.Button btnImportByProduct;
         private System.Windows.Forms.Label lblSummary;
         private System.Windows.Forms.DataGridView dgvReport;
         private System.Windows.Forms.Panel panelDiscount;

@@ -11,6 +11,7 @@ namespace ASM
         {
             InitializeComponent();
             ApplyTheme();
+            btnAdd.Visible = btnUpdate.Visible = btnDelete.Visible = frmLogin.CurrentPosition == "Admin";
             LoadData();
         }
 

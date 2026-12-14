@@ -113,15 +113,18 @@ namespace ASM
                     break;
                 case "Sales":
                     menuProducts.Visible = true; menuCustomers.Visible = true; menuOrders.Visible = true;
-                    btnQuickSale.Visible = true; btnQuickProducts.Visible = true; btnNewProduct.Visible = true;
+                    btnQuickSale.Visible = true; btnQuickProducts.Visible = true;
                     break;
                 case "Warehouse":
                     menuProducts.Visible = true; menuPurchases.Visible = true; menuSuppliers.Visible = true;
-                    btnQuickProducts.Visible = true; btnNewProduct.Visible = true;
+                    btnQuickProducts.Visible = true;
                     break;
                 case "Manager":
-                    menuReports.Visible = true; menuProducts.Visible = true;
-                    btnQuickReports.Visible = true; btnQuickProducts.Visible = true;
+                    // UR10: reports only when Admin has granted them
+                    menuReports.Visible = frmLogin.CurrentCanViewReports;
+                    btnQuickReports.Visible = frmLogin.CurrentCanViewReports;
+                    menuProducts.Visible = true;
+                    btnQuickProducts.Visible = true;
                     break;
             }
         }
