@@ -19,6 +19,7 @@ namespace ASM
             this.txtUsername = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
+            this.chkShowPassword = new System.Windows.Forms.CheckBox();
             this.btnLogin = new System.Windows.Forms.Button();
             this.btnExit = new System.Windows.Forms.Button();
             this.panelCard.SuspendLayout();
@@ -38,6 +39,7 @@ namespace ASM
             this.panelCard.Controls.Add(this.lblPassword);
             this.panelCard.Controls.Add(this.txtUsername);
             this.panelCard.Controls.Add(this.txtPassword);
+            this.panelCard.Controls.Add(this.chkShowPassword);
             this.panelCard.Controls.Add(this.btnLogin);
             this.panelCard.Controls.Add(this.btnExit);
             // 
@@ -51,7 +53,7 @@ namespace ASM
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(245, 37);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "MILK TEA STORE";
+            this.lblTitle.Text = "🧋  MILK TEA STORE";
             // 
             // lblSubtitle
             // 
@@ -63,7 +65,7 @@ namespace ASM
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(190, 15);
             this.lblSubtitle.TabIndex = 1;
-            this.lblSubtitle.Text = "Sales Management System";
+            this.lblSubtitle.Text = "✨ Sales Management System";
             // 
             // lblUsername - ABOVE the textbox, clear space
             // 
@@ -75,7 +77,7 @@ namespace ASM
             this.lblUsername.Name = "lblUsername";
             this.lblUsername.Size = new System.Drawing.Size(70, 17);
             this.lblUsername.TabIndex = 2;
-            this.lblUsername.Text = "Username";
+            this.lblUsername.Text = "👤  Username";
             // 
             // txtUsername - well below the label
             // 
@@ -96,7 +98,7 @@ namespace ASM
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(64, 17);
             this.lblPassword.TabIndex = 4;
-            this.lblPassword.Text = "Password";
+            this.lblPassword.Text = "🔒  Password";
             // 
             // txtPassword
             // 
@@ -108,14 +110,28 @@ namespace ASM
             this.txtPassword.Size = new System.Drawing.Size(310, 29);
             this.txtPassword.TabIndex = 5;
             // 
+            // chkShowPassword
+            // 
+            this.chkShowPassword.AutoSize = true;
+            this.chkShowPassword.BackColor = System.Drawing.Color.White;
+            this.chkShowPassword.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.chkShowPassword.ForeColor = System.Drawing.Color.FromArgb(80, 70, 65);
+            this.chkShowPassword.Location = new System.Drawing.Point(45, 245);
+            this.chkShowPassword.Name = "chkShowPassword";
+            this.chkShowPassword.Size = new System.Drawing.Size(140, 19);
+            this.chkShowPassword.TabIndex = 6;
+            this.chkShowPassword.Text = "👁  Show password";
+            this.chkShowPassword.UseVisualStyleBackColor = false;
+            this.chkShowPassword.CheckedChanged += new System.EventHandler(this.chkShowPassword_CheckedChanged);
+            // 
             // btnLogin
             // 
             this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogin.Location = new System.Drawing.Point(45, 275);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(150, 44);
-            this.btnLogin.TabIndex = 6;
-            this.btnLogin.Text = "Login";
+            this.btnLogin.TabIndex = 7;
+            this.btnLogin.Text = "➡️  Login";
             this.btnLogin.UseVisualStyleBackColor = true;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
@@ -125,8 +141,8 @@ namespace ASM
             this.btnExit.Location = new System.Drawing.Point(205, 275);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(150, 44);
-            this.btnExit.TabIndex = 7;
-            this.btnExit.Text = "Exit";
+            this.btnExit.TabIndex = 8;
+            this.btnExit.Text = "🚪  Exit";
             this.btnExit.UseVisualStyleBackColor = true;
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
@@ -155,6 +171,7 @@ namespace ASM
         private System.Windows.Forms.TextBox txtUsername;
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox txtPassword;
+        private System.Windows.Forms.CheckBox chkShowPassword;
         private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.Button btnExit;
     }

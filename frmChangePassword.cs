@@ -130,6 +130,15 @@ namespace ASM
             this.Close();
         }
 
+
+        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
+        {
+            char ch = chkShowPassword.Checked ? '\0' : '*';
+            txtOldPassword.PasswordChar = ch;
+            txtNewPassword.PasswordChar = ch;
+            txtConfirm.PasswordChar = ch;
+        }
+
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             // If user closes window without changing, treat as Cancel

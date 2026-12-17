@@ -75,29 +75,32 @@ namespace ASM
             this.menuStrip1.BackColor = System.Drawing.Color.FromArgb(194, 124, 91);
             this.menuStrip1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-                this.menuProducts, this.menuCustomers, this.menuOrders, this.menuPurchases,
+                this.menuOrders, this.menuProducts, this.menuCustomers, this.menuPurchases,
                 this.menuSuppliers, this.menuReports, this.menuEmployees, this.menuLogout, this.menuExit});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(8, 4, 0, 4);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(12, 6, 12, 6);
+            this.menuStrip1.Dock = System.Windows.Forms.DockStyle.Top;
             this.menuStrip1.Size = new System.Drawing.Size(1200, 32);
-            this.menuProducts.ForeColor = System.Drawing.Color.White; this.menuProducts.Name = "menuProducts"; this.menuProducts.Text = "  Products  ";
+            this.menuProducts.ForeColor = System.Drawing.Color.White; this.menuProducts.Name = "menuProducts"; this.menuProducts.Text = "  🧋  Products";
             this.menuProducts.Click += new System.EventHandler(this.menuProducts_Click);
-            this.menuCustomers.ForeColor = System.Drawing.Color.White; this.menuCustomers.Name = "menuCustomers"; this.menuCustomers.Text = "  Customers  ";
+            this.menuCustomers.ForeColor = System.Drawing.Color.White; this.menuCustomers.Name = "menuCustomers"; this.menuCustomers.Text = "  👥  Customers";
             this.menuCustomers.Click += new System.EventHandler(this.menuCustomers_Click);
-            this.menuOrders.ForeColor = System.Drawing.Color.White; this.menuOrders.Name = "menuOrders"; this.menuOrders.Text = "  Sales  ";
+            this.menuOrders.ForeColor = System.Drawing.Color.White; this.menuOrders.Name = "menuOrders"; this.menuOrders.Text = "  🛒  Sales";
             this.menuOrders.Click += new System.EventHandler(this.menuOrders_Click);
-            this.menuPurchases.ForeColor = System.Drawing.Color.White; this.menuPurchases.Name = "menuPurchases"; this.menuPurchases.Text = "  Purchases  ";
+            this.menuPurchases.ForeColor = System.Drawing.Color.White; this.menuPurchases.Name = "menuPurchases"; this.menuPurchases.Text = "  📥  Purchases";
             this.menuPurchases.Click += new System.EventHandler(this.menuPurchases_Click);
-            this.menuSuppliers.ForeColor = System.Drawing.Color.White; this.menuSuppliers.Name = "menuSuppliers"; this.menuSuppliers.Text = "  Suppliers  ";
+            this.menuSuppliers.ForeColor = System.Drawing.Color.White; this.menuSuppliers.Name = "menuSuppliers"; this.menuSuppliers.Text = "  🏭  Suppliers";
             this.menuSuppliers.Click += new System.EventHandler(this.menuSuppliers_Click);
-            this.menuReports.ForeColor = System.Drawing.Color.White; this.menuReports.Name = "menuReports"; this.menuReports.Text = "  Reports  ";
+            this.menuReports.ForeColor = System.Drawing.Color.White; this.menuReports.Name = "menuReports"; this.menuReports.Text = "  📊  Reports";
             this.menuReports.Click += new System.EventHandler(this.menuReports_Click);
-            this.menuEmployees.ForeColor = System.Drawing.Color.White; this.menuEmployees.Name = "menuEmployees"; this.menuEmployees.Text = "  Employees  ";
+            this.menuEmployees.ForeColor = System.Drawing.Color.White; this.menuEmployees.Name = "menuEmployees"; this.menuEmployees.Text = "  👤  Employees";
             this.menuEmployees.Click += new System.EventHandler(this.menuEmployees_Click);
-            this.menuLogout.ForeColor = System.Drawing.Color.White; this.menuLogout.Name = "menuLogout"; this.menuLogout.Text = "  Logout  ";
+            this.menuLogout.ForeColor = System.Drawing.Color.White; this.menuLogout.Name = "menuLogout";
+            this.menuLogout.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right; this.menuLogout.Text = "  🚪  Logout";
             this.menuLogout.Click += new System.EventHandler(this.menuLogout_Click);
-            this.menuExit.ForeColor = System.Drawing.Color.White; this.menuExit.Name = "menuExit"; this.menuExit.Text = "  Exit  ";
+            this.menuExit.ForeColor = System.Drawing.Color.White; this.menuExit.Name = "menuExit";
+            this.menuExit.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right; this.menuExit.Text = "  ❌  Exit";
             this.menuExit.Click += new System.EventHandler(this.menuExit_Click);
             // welcome
             this.lblWelcome.BackColor = System.Drawing.Color.White;
@@ -109,29 +112,29 @@ namespace ASM
             this.lblWelcome.Text = "  Hello";
             this.lblWelcome.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // === ROW 1 cards ===
-            SetupCard(this.cardRevenue, this.lblRevenueTitle, this.lblRevenueValue, 20, 85, "TODAY REVENUE", "0", System.Drawing.Color.FromArgb(194, 124, 91));
-            SetupCard(this.cardOrders, this.lblOrdersTitle, this.lblOrdersValue, 310, 85, "TODAY ORDERS", "0", System.Drawing.Color.FromArgb(123, 160, 91));
-            SetupCard(this.cardProducts, this.lblProductsTitle, this.lblProductsValue, 600, 85, "ACTIVE PRODUCTS", "0", System.Drawing.Color.FromArgb(90, 140, 180));
-            SetupCard(this.cardLowStock, this.lblLowStockTitle, this.lblLowStockValue, 890, 85, "LOW STOCK", "0", System.Drawing.Color.FromArgb(200, 140, 70));
+            SetupCard(this.cardRevenue, this.lblRevenueTitle, this.lblRevenueValue, 20, 85, "💰 TODAY REVENUE", "0", System.Drawing.Color.FromArgb(194, 124, 91));
+            SetupCard(this.cardOrders, this.lblOrdersTitle, this.lblOrdersValue, 310, 85, "🧾 TODAY ORDERS", "0", System.Drawing.Color.FromArgb(123, 160, 91));
+            SetupCard(this.cardProducts, this.lblProductsTitle, this.lblProductsValue, 600, 85, "🧋 ACTIVE PRODUCTS", "0", System.Drawing.Color.FromArgb(90, 140, 180));
+            SetupCard(this.cardLowStock, this.lblLowStockTitle, this.lblLowStockValue, 890, 85, "⚠️ LOW STOCK", "0", System.Drawing.Color.FromArgb(200, 140, 70));
             // === ROW 2 cards ===
-            SetupCard(this.cardMonthRev, this.lblMonthRevTitle, this.lblMonthRevValue, 20, 200, "MONTH REVENUE", "0", System.Drawing.Color.FromArgb(160, 100, 160));
-            SetupCard(this.cardCustomers, this.lblCustomersTitle, this.lblCustomersValue, 310, 200, "CUSTOMERS", "0", System.Drawing.Color.FromArgb(70, 150, 150));
-            SetupCard(this.cardPurchases, this.lblPurchasesTitle, this.lblPurchasesValue, 600, 200, "PURCHASES (30d)", "0", System.Drawing.Color.FromArgb(180, 120, 80));
-            SetupCard(this.cardAvgOrder, this.lblAvgOrderTitle, this.lblAvgOrderValue, 890, 200, "AVG ORDER VALUE", "0", System.Drawing.Color.FromArgb(100, 120, 180));
+            SetupCard(this.cardMonthRev, this.lblMonthRevTitle, this.lblMonthRevValue, 20, 200, "📅 MONTH REVENUE", "0", System.Drawing.Color.FromArgb(160, 100, 160));
+            SetupCard(this.cardCustomers, this.lblCustomersTitle, this.lblCustomersValue, 310, 200, "👥 CUSTOMERS", "0", System.Drawing.Color.FromArgb(70, 150, 150));
+            SetupCard(this.cardPurchases, this.lblPurchasesTitle, this.lblPurchasesValue, 600, 200, "📥 PURCHASES (30d)", "0", System.Drawing.Color.FromArgb(180, 120, 80));
+            SetupCard(this.cardAvgOrder, this.lblAvgOrderTitle, this.lblAvgOrderValue, 890, 200, "💵 AVG ORDER VALUE", "0", System.Drawing.Color.FromArgb(100, 120, 180));
             // buttons
             this.btnQuickSale.Location = new System.Drawing.Point(20, 320); this.btnQuickSale.Name = "btnQuickSale"; this.btnQuickSale.Size = new System.Drawing.Size(130, 36);
-            this.btnQuickSale.Text = "New Sale"; this.btnQuickSale.Click += new System.EventHandler(this.btnQuickSale_Click);
+            this.btnQuickSale.Text = "🛒  New Sale"; this.btnQuickSale.Click += new System.EventHandler(this.btnQuickSale_Click);
             this.btnNewProduct.Location = new System.Drawing.Point(160, 320); this.btnNewProduct.Name = "btnNewProduct"; this.btnNewProduct.Size = new System.Drawing.Size(140, 36);
-            this.btnNewProduct.Text = "New Product"; this.btnNewProduct.Click += new System.EventHandler(this.btnNewProduct_Click);
+            this.btnNewProduct.Text = "➕  New Product"; this.btnNewProduct.Click += new System.EventHandler(this.btnNewProduct_Click);
             this.btnQuickProducts.Location = new System.Drawing.Point(310, 320); this.btnQuickProducts.Name = "btnQuickProducts"; this.btnQuickProducts.Size = new System.Drawing.Size(130, 36);
-            this.btnQuickProducts.Text = "Products"; this.btnQuickProducts.Click += new System.EventHandler(this.btnQuickProducts_Click);
+            this.btnQuickProducts.Text = "🧋  Products"; this.btnQuickProducts.Click += new System.EventHandler(this.btnQuickProducts_Click);
             this.btnQuickReports.Location = new System.Drawing.Point(450, 320); this.btnQuickReports.Name = "btnQuickReports"; this.btnQuickReports.Size = new System.Drawing.Size(120, 36);
-            this.btnQuickReports.Text = "Reports"; this.btnQuickReports.Click += new System.EventHandler(this.btnQuickReports_Click);
+            this.btnQuickReports.Text = "📊  Reports"; this.btnQuickReports.Click += new System.EventHandler(this.btnQuickReports_Click);
             this.btnRefresh.Location = new System.Drawing.Point(580, 320); this.btnRefresh.Name = "btnRefresh"; this.btnRefresh.Size = new System.Drawing.Size(110, 36);
-            this.btnRefresh.Text = "Refresh"; this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+            this.btnRefresh.Text = "🔄  Refresh"; this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // chart
             this.lblSectionChart.AutoSize = true; this.lblSectionChart.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblSectionChart.Location = new System.Drawing.Point(20, 370); this.lblSectionChart.Name = "lblSectionChart"; this.lblSectionChart.Text = "Revenue Chart";
+            this.lblSectionChart.Location = new System.Drawing.Point(20, 370); this.lblSectionChart.Name = "lblSectionChart"; this.lblSectionChart.Text = "📈  Revenue Chart";
             chartArea1.Name = "ChartArea1";
             this.chartRevenue.ChartAreas.Add(chartArea1);
             this.chartRevenue.Location = new System.Drawing.Point(20, 400);
@@ -140,20 +143,26 @@ namespace ASM
             this.chartRevenue.Series.Add(series1);
             this.chartRevenue.Size = new System.Drawing.Size(560, 260);
             this.chartRevenue.TabIndex = 0;
+            this.chartRevenue.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                | System.Windows.Forms.AnchorStyles.Left))));
             // recent
             this.lblSectionRecent.AutoSize = true; this.lblSectionRecent.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblSectionRecent.Location = new System.Drawing.Point(600, 370); this.lblSectionRecent.Name = "lblSectionRecent"; this.lblSectionRecent.Text = "Recent Orders";
+            this.lblSectionRecent.Location = new System.Drawing.Point(600, 370); this.lblSectionRecent.Name = "lblSectionRecent"; this.lblSectionRecent.Text = "🧾  Recent Orders";
             this.dgvRecentOrders.AllowUserToAddRows = false;
             this.dgvRecentOrders.Location = new System.Drawing.Point(600, 400);
             this.dgvRecentOrders.Name = "dgvRecentOrders"; this.dgvRecentOrders.ReadOnly = true;
             this.dgvRecentOrders.Size = new System.Drawing.Size(560, 120);
+            this.dgvRecentOrders.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                | System.Windows.Forms.AnchorStyles.Right)));
             // top
             this.lblSectionTop.AutoSize = true; this.lblSectionTop.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblSectionTop.Location = new System.Drawing.Point(600, 530); this.lblSectionTop.Name = "lblSectionTop"; this.lblSectionTop.Text = "Top Products";
+            this.lblSectionTop.Location = new System.Drawing.Point(600, 530); this.lblSectionTop.Name = "lblSectionTop"; this.lblSectionTop.Text = "🏆  Top Products";
             this.dgvTopProducts.AllowUserToAddRows = false;
             this.dgvTopProducts.Location = new System.Drawing.Point(600, 555);
             this.dgvTopProducts.Name = "dgvTopProducts"; this.dgvTopProducts.ReadOnly = true;
             this.dgvTopProducts.Size = new System.Drawing.Size(560, 105);
+            this.dgvTopProducts.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             // form
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -181,7 +190,8 @@ namespace ASM
             this.Controls.Add(this.lblWelcome);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
-            this.MinimumSize = new System.Drawing.Size(1180, 700);
+            this.MinimumSize = new System.Drawing.Size(1200, 700);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
             this.Name = "frmMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Milk Tea Store - Dashboard";

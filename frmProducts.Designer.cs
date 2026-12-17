@@ -8,6 +8,7 @@ namespace ASM
             if (disposing && (components != null)) components.Dispose();
             base.Dispose(disposing);
         }
+
         private void InitializeComponent()
         {
             this.panelTop = new System.Windows.Forms.Panel();
@@ -41,7 +42,10 @@ namespace ASM
             this.lblMaxPrice = new System.Windows.Forms.Label();
             this.numMaxPrice = new System.Windows.Forms.NumericUpDown();
             this.btnRemoveImage = new System.Windows.Forms.Button();
+            this.panelForm = new System.Windows.Forms.Panel();
+            this.lblImagePreview = new System.Windows.Forms.Label();
             this.panelTop.SuspendLayout();
+            this.panelForm.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numUnitPrice)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCostPrice)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStock)).BeginInit();
@@ -50,7 +54,8 @@ namespace ASM
             ((System.ComponentModel.ISupportInitialize)(this.picProduct)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
             this.SuspendLayout();
-            // panelTop
+
+            // ===== panelTop (search bar) =====
             this.panelTop.BackColor = System.Drawing.Color.White;
             this.panelTop.Controls.Add(this.lblTitle);
             this.panelTop.Controls.Add(this.lblProductID);
@@ -64,114 +69,234 @@ namespace ASM
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1000, 90);
+            this.panelTop.Size = new System.Drawing.Size(1040, 70);
+
             this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(194, 124, 91);
-            this.lblTitle.Location = new System.Drawing.Point(20, 12);
+            this.lblTitle.Location = new System.Drawing.Point(18, 18);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Text = "Product Management";
+            this.lblTitle.Text = "🧋  Product Management";
+
             this.lblProductID.AutoSize = true;
-            this.lblProductID.Location = new System.Drawing.Point(320, 18);
+            this.lblProductID.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblProductID.Location = new System.Drawing.Point(310, 24);
             this.lblProductID.Text = "ID:";
-            this.txtProductID.Location = new System.Drawing.Point(345, 15);
+            this.txtProductID.Location = new System.Drawing.Point(335, 20);
             this.txtProductID.Name = "txtProductID";
-            this.txtProductID.Size = new System.Drawing.Size(60, 23);
-            this.txtSearch.Location = new System.Drawing.Point(415, 15);
+            this.txtProductID.Size = new System.Drawing.Size(55, 25);
+
+            this.txtSearch.Location = new System.Drawing.Point(400, 20);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(180, 23);
+            this.txtSearch.Size = new System.Drawing.Size(180, 25);
+
             this.lblMinPrice.AutoSize = true;
-            this.lblMinPrice.Location = new System.Drawing.Point(605, 18);
-            this.lblMinPrice.Text = "Min:";
-            this.numMinPrice.Location = new System.Drawing.Point(640, 15);
+            this.lblMinPrice.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblMinPrice.Location = new System.Drawing.Point(595, 24);
+            this.lblMinPrice.Text = "Min ₫:";
+            this.numMinPrice.Location = new System.Drawing.Point(645, 20);
             this.numMinPrice.Maximum = 10000000;
             this.numMinPrice.Name = "numMinPrice";
-            this.numMinPrice.Size = new System.Drawing.Size(90, 23);
+            this.numMinPrice.Size = new System.Drawing.Size(90, 25);
+            this.numMinPrice.ThousandsSeparator = true;
+
             this.lblMaxPrice.AutoSize = true;
-            this.lblMaxPrice.Location = new System.Drawing.Point(740, 18);
-            this.lblMaxPrice.Text = "Max:";
-            this.numMaxPrice.Location = new System.Drawing.Point(775, 15);
+            this.lblMaxPrice.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblMaxPrice.Location = new System.Drawing.Point(745, 24);
+            this.lblMaxPrice.Text = "Max ₫:";
+            this.numMaxPrice.Location = new System.Drawing.Point(800, 20);
             this.numMaxPrice.Maximum = 10000000;
             this.numMaxPrice.Name = "numMaxPrice";
-            this.numMaxPrice.Size = new System.Drawing.Size(90, 23);
-            this.btnSearch.Location = new System.Drawing.Point(880, 12);
+            this.numMaxPrice.Size = new System.Drawing.Size(90, 25);
+            this.numMaxPrice.ThousandsSeparator = true;
+
+            this.btnSearch.Location = new System.Drawing.Point(905, 16);
             this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(100, 32);
-            this.btnSearch.Text = "Search";
+            this.btnSearch.Size = new System.Drawing.Size(110, 34);
+            this.btnSearch.Text = "🔍  Search";
             this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
-            // left form fields
-            this.lblCategory.AutoSize = true; this.lblCategory.Location = new System.Drawing.Point(25, 90); this.lblCategory.Text = "Category:";
+
+            // ===== panelForm (input area) =====
+            this.panelForm.BackColor = System.Drawing.Color.White;
+            this.panelForm.Location = new System.Drawing.Point(18, 80);
+            this.panelForm.Name = "panelForm";
+            this.panelForm.Size = new System.Drawing.Size(1000, 210);
+            this.panelForm.Controls.Add(this.lblCategory);
+            this.panelForm.Controls.Add(this.cboCategory);
+            this.panelForm.Controls.Add(this.lblProductName);
+            this.panelForm.Controls.Add(this.txtProductName);
+            this.panelForm.Controls.Add(this.lblUnitPrice);
+            this.panelForm.Controls.Add(this.numUnitPrice);
+            this.panelForm.Controls.Add(this.lblCostPrice);
+            this.panelForm.Controls.Add(this.numCostPrice);
+            this.panelForm.Controls.Add(this.lblStock);
+            this.panelForm.Controls.Add(this.numStock);
+            this.panelForm.Controls.Add(this.lblImage);
+            this.panelForm.Controls.Add(this.txtImagePath);
+            this.panelForm.Controls.Add(this.btnBrowseImage);
+            this.panelForm.Controls.Add(this.btnRemoveImage);
+            this.panelForm.Controls.Add(this.picProduct);
+            this.panelForm.Controls.Add(this.lblImagePreview);
+            this.panelForm.Controls.Add(this.btnAdd);
+            this.panelForm.Controls.Add(this.btnUpdate);
+            this.panelForm.Controls.Add(this.btnDelete);
+            this.panelForm.Controls.Add(this.btnImportExcel);
+            this.panelForm.Controls.Add(this.btnClear);
+
+            // Category
+            this.lblCategory.AutoSize = true;
+            this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblCategory.Location = new System.Drawing.Point(16, 18);
+            this.lblCategory.Text = "📂 Category:";
             this.cboCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboCategory.Location = new System.Drawing.Point(120, 87); this.cboCategory.Name = "cboCategory"; this.cboCategory.Size = new System.Drawing.Size(220, 23);
-            this.lblProductName.AutoSize = true; this.lblProductName.Location = new System.Drawing.Point(25, 130); this.lblProductName.Text = "Name:";
-            this.txtProductName.Location = new System.Drawing.Point(120, 127); this.txtProductName.Name = "txtProductName"; this.txtProductName.Size = new System.Drawing.Size(280, 23);
-            this.lblUnitPrice.AutoSize = true; this.lblUnitPrice.Location = new System.Drawing.Point(25, 170); this.lblUnitPrice.Text = "Unit Price:";
-            this.numUnitPrice.Location = new System.Drawing.Point(120, 168); this.numUnitPrice.Maximum = 10000000; this.numUnitPrice.Name = "numUnitPrice"; this.numUnitPrice.Size = new System.Drawing.Size(130, 23);
-            this.lblCostPrice.AutoSize = true; this.lblCostPrice.Location = new System.Drawing.Point(270, 170); this.lblCostPrice.Text = "Cost Price:";
-            this.numCostPrice.Location = new System.Drawing.Point(350, 168); this.numCostPrice.Maximum = 10000000; this.numCostPrice.Name = "numCostPrice"; this.numCostPrice.Size = new System.Drawing.Size(130, 23);
-            this.lblStock.AutoSize = true; this.lblStock.Location = new System.Drawing.Point(25, 210); this.lblStock.Text = "Stock:";
-            this.numStock.Location = new System.Drawing.Point(120, 208); this.numStock.Maximum = 100000; this.numStock.Name = "numStock"; this.numStock.Size = new System.Drawing.Size(130, 23);
-            this.lblImage.AutoSize = true; this.lblImage.Location = new System.Drawing.Point(25, 270); this.lblImage.Text = "Image:";
-            this.txtImagePath.Location = new System.Drawing.Point(120, 267); this.txtImagePath.Name = "txtImagePath"; this.txtImagePath.Size = new System.Drawing.Size(250, 23); this.txtImagePath.ReadOnly = true;
-            this.btnBrowseImage.Location = new System.Drawing.Point(380, 263); this.btnBrowseImage.Name = "btnBrowseImage"; this.btnBrowseImage.Size = new System.Drawing.Size(90, 32);
-            this.btnBrowseImage.Text = "Browse..."; this.btnBrowseImage.Click += new System.EventHandler(this.btnBrowseImage_Click);
-            this.btnRemoveImage.Location = new System.Drawing.Point(480, 263); this.btnRemoveImage.Name = "btnRemoveImage"; this.btnRemoveImage.Size = new System.Drawing.Size(100, 32);
-            this.btnRemoveImage.Text = "Remove image"; this.btnRemoveImage.Click += new System.EventHandler(this.btnRemoveImage_Click);
-            this.btnImportExcel.Location = new System.Drawing.Point(490, 295); this.btnImportExcel.Name = "btnImportExcel"; this.btnImportExcel.Size = new System.Drawing.Size(120, 36);
-            this.btnImportExcel.Text = "Import Excel"; this.btnImportExcel.Click += new System.EventHandler(this.btnImportExcel_Click);
-            // picture
-            this.picProduct.Location = new System.Drawing.Point(600, 110);
-            this.picProduct.Name = "picProduct";
-            this.picProduct.Size = new System.Drawing.Size(200, 200);
-            this.picProduct.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.cboCategory.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cboCategory.Location = new System.Drawing.Point(120, 14);
+            this.cboCategory.Name = "cboCategory";
+            this.cboCategory.Size = new System.Drawing.Size(220, 25);
+
+            // Name
+            this.lblProductName.AutoSize = true;
+            this.lblProductName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblProductName.Location = new System.Drawing.Point(16, 56);
+            this.lblProductName.Text = "✏️ Name:";
+            this.txtProductName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtProductName.Location = new System.Drawing.Point(120, 52);
+            this.txtProductName.Name = "txtProductName";
+            this.txtProductName.Size = new System.Drawing.Size(280, 25);
+
+            // Unit Price
+            this.lblUnitPrice.AutoSize = true;
+            this.lblUnitPrice.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblUnitPrice.Location = new System.Drawing.Point(16, 94);
+            this.lblUnitPrice.Text = "💵 Unit Price:";
+            this.numUnitPrice.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numUnitPrice.Location = new System.Drawing.Point(120, 90);
+            this.numUnitPrice.Maximum = 10000000;
+            this.numUnitPrice.Name = "numUnitPrice";
+            this.numUnitPrice.Size = new System.Drawing.Size(120, 25);
+            this.numUnitPrice.ThousandsSeparator = true;
+            this.numUnitPrice.DecimalPlaces = 0;
+
+            // Cost Price
+            this.lblCostPrice.AutoSize = true;
+            this.lblCostPrice.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblCostPrice.Location = new System.Drawing.Point(260, 94);
+            this.lblCostPrice.Text = "📉 Cost:";
+            this.numCostPrice.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numCostPrice.Location = new System.Drawing.Point(320, 90);
+            this.numCostPrice.Maximum = 10000000;
+            this.numCostPrice.Name = "numCostPrice";
+            this.numCostPrice.Size = new System.Drawing.Size(120, 25);
+            this.numCostPrice.ThousandsSeparator = true;
+            this.numCostPrice.DecimalPlaces = 0;
+
+            // Stock
+            this.lblStock.AutoSize = true;
+            this.lblStock.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblStock.Location = new System.Drawing.Point(16, 132);
+            this.lblStock.Text = "📦 Stock:";
+            this.numStock.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numStock.Location = new System.Drawing.Point(120, 128);
+            this.numStock.Maximum = 1000000;
+            this.numStock.Name = "numStock";
+            this.numStock.Size = new System.Drawing.Size(100, 25);
+
+            // Image path
+            this.lblImage.AutoSize = true;
+            this.lblImage.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblImage.Location = new System.Drawing.Point(16, 170);
+            this.lblImage.Text = "🖼️ Image:";
+            this.txtImagePath.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtImagePath.Location = new System.Drawing.Point(120, 166);
+            this.txtImagePath.Name = "txtImagePath";
+            this.txtImagePath.Size = new System.Drawing.Size(220, 23);
+            this.txtImagePath.ReadOnly = true;
+
+            this.btnBrowseImage.Location = new System.Drawing.Point(350, 163);
+            this.btnBrowseImage.Name = "btnBrowseImage";
+            this.btnBrowseImage.Size = new System.Drawing.Size(100, 30);
+            this.btnBrowseImage.Text = "📁 Browse";
+            this.btnBrowseImage.Click += new System.EventHandler(this.btnBrowseImage_Click);
+
+            this.btnRemoveImage.Location = new System.Drawing.Point(458, 163);
+            this.btnRemoveImage.Name = "btnRemoveImage";
+            this.btnRemoveImage.Size = new System.Drawing.Size(100, 30);
+            this.btnRemoveImage.Text = "❌ Remove";
+            this.btnRemoveImage.Click += new System.EventHandler(this.btnRemoveImage_Click);
+
+            // Image preview
+            this.lblImagePreview.AutoSize = true;
+            this.lblImagePreview.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblImagePreview.ForeColor = System.Drawing.Color.FromArgb(120, 110, 100);
+            this.lblImagePreview.Location = new System.Drawing.Point(590, 10);
+            this.lblImagePreview.Text = "Preview";
+
             this.picProduct.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.picProduct.BackColor = System.Drawing.Color.White;
-            // buttons
-            this.btnAdd.Location = new System.Drawing.Point(120, 315); this.btnAdd.Name = "btnAdd"; this.btnAdd.Size = new System.Drawing.Size(110, 40); this.btnAdd.Text = "Add"; this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-            this.btnUpdate.Location = new System.Drawing.Point(240, 315); this.btnUpdate.Name = "btnUpdate"; this.btnUpdate.Size = new System.Drawing.Size(120, 40); this.btnUpdate.Text = "Edit / Save"; this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
-            this.btnDelete.Location = new System.Drawing.Point(370, 295); this.btnDelete.Name = "btnDelete"; this.btnDelete.Size = new System.Drawing.Size(110, 40); this.btnDelete.Text = "Delete"; this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            this.btnClear.Location = new System.Drawing.Point(620, 315); this.btnClear.Name = "btnClear"; this.btnClear.Size = new System.Drawing.Size(100, 40);
-            this.btnClear.Text = "Clear"; this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
-            // grid
+            this.picProduct.Location = new System.Drawing.Point(590, 28);
+            this.picProduct.Name = "picProduct";
+            this.picProduct.Size = new System.Drawing.Size(150, 130);
+            this.picProduct.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picProduct.BackColor = System.Drawing.Color.FromArgb(255, 250, 245);
+
+            // Action buttons
+            this.btnAdd.Location = new System.Drawing.Point(760, 28);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(110, 36);
+            this.btnAdd.Text = "➕  Add";
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+
+            this.btnUpdate.Location = new System.Drawing.Point(880, 28);
+            this.btnUpdate.Name = "btnUpdate";
+            this.btnUpdate.Size = new System.Drawing.Size(110, 36);
+            this.btnUpdate.Text = "💾  Edit/Save";
+            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
+
+            this.btnDelete.Location = new System.Drawing.Point(760, 72);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(110, 36);
+            this.btnDelete.Text = "🗑️  Delete";
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+
+            this.btnImportExcel.Location = new System.Drawing.Point(880, 72);
+            this.btnImportExcel.Name = "btnImportExcel";
+            this.btnImportExcel.Size = new System.Drawing.Size(110, 36);
+            this.btnImportExcel.Text = "📥  Import";
+            this.btnImportExcel.Click += new System.EventHandler(this.btnImportExcel_Click);
+
+            this.btnClear.Location = new System.Drawing.Point(760, 116);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(230, 36);
+            this.btnClear.Text = "🧹  Clear Form";
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
+
+            // ===== dgvProducts =====
             this.dgvProducts.AllowUserToAddRows = false;
-            this.dgvProducts.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvProducts.Location = new System.Drawing.Point(20, 370);
+            this.dgvProducts.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvProducts.Location = new System.Drawing.Point(18, 300);
             this.dgvProducts.Name = "dgvProducts";
             this.dgvProducts.ReadOnly = true;
             this.dgvProducts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvProducts.Size = new System.Drawing.Size(960, 280);
+            this.dgvProducts.Size = new System.Drawing.Size(1000, 340);
             this.dgvProducts.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProducts_CellClick);
-            this.dgvProducts.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProducts_CellDoubleClick);
-            // form
-            this.ClientSize = new System.Drawing.Size(1000, 670);
+
+            // ===== Form =====
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(255, 248, 240);
+            this.ClientSize = new System.Drawing.Size(1040, 660);
             this.Controls.Add(this.dgvProducts);
-            this.Controls.Add(this.btnClear);
-            this.Controls.Add(this.btnDelete);
-            this.Controls.Add(this.btnUpdate);
-            this.Controls.Add(this.btnAdd);
-            this.Controls.Add(this.picProduct);
-            this.Controls.Add(this.btnImportExcel);
-            this.Controls.Add(this.btnRemoveImage);
-            this.Controls.Add(this.btnBrowseImage);
-            this.Controls.Add(this.txtImagePath);
-            this.Controls.Add(this.lblImage);
-            this.Controls.Add(this.numStock);
-            this.Controls.Add(this.lblStock);
-            this.Controls.Add(this.numCostPrice);
-            this.Controls.Add(this.lblCostPrice);
-            this.Controls.Add(this.numUnitPrice);
-            this.Controls.Add(this.lblUnitPrice);
-            this.Controls.Add(this.txtProductName);
-            this.Controls.Add(this.lblProductName);
-            this.Controls.Add(this.cboCategory);
-            this.Controls.Add(this.lblCategory);
+            this.Controls.Add(this.panelForm);
             this.Controls.Add(this.panelTop);
-            this.MinimumSize = new System.Drawing.Size(980, 620);
+            this.MinimumSize = new System.Drawing.Size(980, 600);
             this.Name = "frmProducts";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Product Management";
+
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
+            this.panelForm.ResumeLayout(false);
+            this.panelForm.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numUnitPrice)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCostPrice)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStock)).EndInit();
@@ -180,9 +305,10 @@ namespace ASM
             ((System.ComponentModel.ISupportInitialize)(this.picProduct)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
         }
+
         private System.Windows.Forms.Panel panelTop;
+        private System.Windows.Forms.Panel panelForm;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.Button btnSearch;
@@ -201,6 +327,7 @@ namespace ASM
         private System.Windows.Forms.Button btnBrowseImage;
         private System.Windows.Forms.Button btnImportExcel;
         private System.Windows.Forms.PictureBox picProduct;
+        private System.Windows.Forms.Label lblImagePreview;
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Button btnUpdate;
         private System.Windows.Forms.Button btnDelete;

@@ -14,6 +14,82 @@ namespace ASM
             ApplyTheme();
             SetupByRole();
             LoadDashboard();
+            this.WindowState = FormWindowState.Maximized;
+            this.Resize += FrmMain_Resize;
+            // Layout once after handle created (maximized size is known)
+            this.Shown += (s, e) => LayoutDashboard();
+        }
+
+        private void FrmMain_Resize(object sender, EventArgs e)
+        {
+            if (this.WindowState == FormWindowState.Minimized) return;
+            LayoutDashboard();
+        }
+
+        /// <summary>
+        /// Responsive layout so dashboard fills the whole screen when maximized.
+        /// </summary>
+        private void LayoutDashboard()
+        {
+            int w = this.ClientSize.Width;
+            int h = this.ClientSize.Height;
+            if (w < 800 || h < 500) return;
+
+            int margin = 24;
+            int gap = 16;
+            // Real height of menu + welcome bar
+            int topBar = menuStrip1.Height + lblWelcome.Height;
+
+            // === 4 cards per row – scale height a bit on large screens ===
+            int cardH = Math.Max(96, Math.Min(120, h / 9));
+            int cardW = (w - margin * 2 - gap * 3) / 4;
+            if (cardW < 180) cardW = 180;
+
+            int y1 = topBar + 14;
+            cardRevenue.SetBounds(margin, y1, cardW, cardH);
+            cardOrders.SetBounds(margin + (cardW + gap), y1, cardW, cardH);
+            cardProducts.SetBounds(margin + (cardW + gap) * 2, y1, cardW, cardH);
+            cardLowStock.SetBounds(margin + (cardW + gap) * 3, y1, cardW, cardH);
+
+            int y2 = y1 + cardH + gap;
+            cardMonthRev.SetBounds(margin, y2, cardW, cardH);
+            cardCustomers.SetBounds(margin + (cardW + gap), y2, cardW, cardH);
+            cardPurchases.SetBounds(margin + (cardW + gap) * 2, y2, cardW, cardH);
+            cardAvgOrder.SetBounds(margin + (cardW + gap) * 3, y2, cardW, cardH);
+
+            // === Quick buttons – wider on full screen ===
+            int yBtn = y2 + cardH + 20;
+            int btnW = 140;
+            int btnGap = 12;
+            btnQuickSale.SetBounds(margin, yBtn, btnW, 38);
+            btnNewProduct.SetBounds(margin + (btnW + btnGap), yBtn, btnW, 38);
+            btnQuickProducts.SetBounds(margin + (btnW + btnGap) * 2, yBtn, btnW, 38);
+            btnQuickReports.SetBounds(margin + (btnW + btnGap) * 3, yBtn, btnW, 38);
+            btnRefresh.SetBounds(margin + (btnW + btnGap) * 4, yBtn, btnW, 38);
+
+            // === Bottom: chart (left ~50%) + grids (right ~50%) fill remaining space ===
+            int ySection = yBtn + 52;
+            int bottomPad = 20;
+            int availableH = h - ySection - bottomPad;
+            if (availableH < 200) availableH = 200;
+
+            int leftW = (w - margin * 2 - gap) / 2;
+            int rightX = margin + leftW + gap;
+            int rightW = w - rightX - margin;
+
+            lblSectionChart.Location = new Point(margin, ySection);
+            chartRevenue.SetBounds(margin, ySection + 28, leftW, availableH - 28);
+
+            lblSectionRecent.Location = new Point(rightX, ySection);
+            int recentH = (availableH - 56) / 2;
+            if (recentH < 90) recentH = 90;
+            dgvRecentOrders.SetBounds(rightX, ySection + 28, rightW, recentH);
+
+            int yTop = ySection + 28 + recentH + 14;
+            lblSectionTop.Location = new Point(rightX, yTop);
+            int topH = h - (yTop + 26) - bottomPad;
+            if (topH < 80) topH = 80;
+            dgvTopProducts.SetBounds(rightX, yTop + 26, rightW, topH);
         }
 
         private void ApplyTheme()

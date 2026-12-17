@@ -35,7 +35,7 @@ namespace ASM
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(194, 124, 91);
             this.lblTitle.Location = new System.Drawing.Point(20, 12);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Text = "Purchase History";
+            this.lblTitle.Text = "📋  Purchase History";
 
             this.lblCustomer.AutoSize = true;
             this.lblCustomer.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
@@ -64,14 +64,14 @@ namespace ASM
             this.btnRefresh.Location = new System.Drawing.Point(20, 530);
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.Size = new System.Drawing.Size(110, 36);
-            this.btnRefresh.Text = "Refresh";
+            this.btnRefresh.Text = "🔄  Refresh";
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClose.Location = new System.Drawing.Point(750, 530);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(110, 36);
-            this.btnClose.Text = "Close";
+            this.btnClose.Text = "❌  Close";
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
 
             // form

@@ -44,12 +44,13 @@ namespace ASM
             UITheme.StyleNumericUpDown(numDiscountValue);
             UITheme.StyleNumericUpDown(numMinOrder);
             UITheme.StyleNumericUpDown(numMaxUsage);
-            lblTitle.Font = UITheme.FontTitle;
+            lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             lblTitle.ForeColor = UITheme.Primary;
-            lblDiscountTitle.Font = UITheme.FontHeader;
+            lblDiscountTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             lblDiscountTitle.ForeColor = UITheme.Primary;
             panelTop.BackColor = Color.White;
             panelDiscount.BackColor = Color.White;
+            panelReportButtons.BackColor = Color.FromArgb(255, 250, 245);
         }
 
         // ===== REVENUE REPORTS =====

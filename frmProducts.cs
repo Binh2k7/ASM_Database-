@@ -51,10 +51,11 @@ namespace ASM
             UITheme.StyleSecondaryButton(btnRemoveImage);
             UITheme.StyleSecondaryButton(btnImportExcel);
             UITheme.StyleSecondaryButton(btnClear);
-            lblTitle.Font = UITheme.FontTitle;
+            lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             lblTitle.ForeColor = UITheme.Primary;
             panelTop.BackColor = Color.White;
-            picProduct.BackColor = Color.White;
+            panelForm.BackColor = Color.White;
+            picProduct.BackColor = Color.FromArgb(255, 250, 245);
             picProduct.BorderStyle = BorderStyle.FixedSingle;
             picProduct.SizeMode = PictureBoxSizeMode.Zoom;
         }

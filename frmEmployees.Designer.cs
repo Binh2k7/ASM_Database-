@@ -47,84 +47,84 @@ namespace ASM
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(194, 124, 91);
             this.lblTitle.Location = new System.Drawing.Point(20, 18);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Text = "Employee Management";
+            this.lblTitle.Text = "👥  Employee Management";
 
-            this.txtSearch.Location = new System.Drawing.Point(520, 22);
+            this.txtSearch.Location = new System.Drawing.Point(500, 20);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(250, 23);
+            this.txtSearch.Size = new System.Drawing.Size(250, 25);
 
-            this.btnSearch.Location = new System.Drawing.Point(780, 18);
+            this.btnSearch.Location = new System.Drawing.Point(760, 16);
             this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(100, 32);
-            this.btnSearch.Text = "Search";
+            this.btnSearch.Size = new System.Drawing.Size(120, 34);
+            this.btnSearch.Text = "🔍  Search";
             this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
 
             // inputs
             this.lblName.AutoSize = true;
             this.lblName.Location = new System.Drawing.Point(25, 90);
-            this.lblName.Text = "Full Name:";
-            this.txtName.Location = new System.Drawing.Point(130, 87);
+            this.lblName.Text = "✏️ Full Name:";
+            this.txtName.Location = new System.Drawing.Point(140, 87);
             this.txtName.Name = "txtName";
-            this.txtName.Size = new System.Drawing.Size(280, 23);
+            this.txtName.Size = new System.Drawing.Size(270, 25);
 
             this.lblPhone.AutoSize = true;
             this.lblPhone.Location = new System.Drawing.Point(25, 130);
-            this.lblPhone.Text = "Phone:";
-            this.txtPhone.Location = new System.Drawing.Point(130, 127);
+            this.lblPhone.Text = "📱 Phone:";
+            this.txtPhone.Location = new System.Drawing.Point(140, 127);
             this.txtPhone.Name = "txtPhone";
-            this.txtPhone.Size = new System.Drawing.Size(200, 23);
+            this.txtPhone.Size = new System.Drawing.Size(200, 25);
 
             this.lblPosition.AutoSize = true;
             this.lblPosition.Location = new System.Drawing.Point(450, 90);
-            this.lblPosition.Text = "Position:";
+            this.lblPosition.Text = "💼 Position:";
             this.cboPosition.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboPosition.Location = new System.Drawing.Point(530, 87);
+            this.cboPosition.Location = new System.Drawing.Point(545, 87);
             this.cboPosition.Name = "cboPosition";
-            this.cboPosition.Size = new System.Drawing.Size(180, 23);
+            this.cboPosition.Size = new System.Drawing.Size(180, 25);
 
             this.lblUsername.AutoSize = true;
             this.lblUsername.Location = new System.Drawing.Point(450, 130);
-            this.lblUsername.Text = "Username:";
-            this.txtUsername.Location = new System.Drawing.Point(530, 127);
+            this.lblUsername.Text = "🔑 Username:";
+            this.txtUsername.Location = new System.Drawing.Point(545, 127);
             this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(180, 23);
+            this.txtUsername.Size = new System.Drawing.Size(180, 25);
 
             this.chkActive.AutoSize = true;
             this.chkActive.Checked = true;
             this.chkActive.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkActive.Location = new System.Drawing.Point(130, 170);
+            this.chkActive.Location = new System.Drawing.Point(140, 170);
             this.chkActive.Name = "chkActive";
-            this.chkActive.Text = "Active";
+            this.chkActive.Text = "✅ Active";
 
             // buttons
-            this.btnAdd.Location = new System.Drawing.Point(130, 210);
+            this.btnAdd.Location = new System.Drawing.Point(140, 210);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(100, 36);
-            this.btnAdd.Text = "Add";
+            this.btnAdd.Size = new System.Drawing.Size(110, 36);
+            this.btnAdd.Text = "➕  Add";
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
 
-            this.btnUpdate.Location = new System.Drawing.Point(240, 210);
+            this.btnUpdate.Location = new System.Drawing.Point(260, 210);
             this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(100, 36);
-            this.btnUpdate.Text = "Edit";
+            this.btnUpdate.Size = new System.Drawing.Size(110, 36);
+            this.btnUpdate.Text = "💾  Edit";
             this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
 
-            this.btnDelete.Location = new System.Drawing.Point(350, 210);
+            this.btnDelete.Location = new System.Drawing.Point(380, 210);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(100, 36);
-            this.btnDelete.Text = "Deactivate";
+            this.btnDelete.Size = new System.Drawing.Size(130, 36);
+            this.btnDelete.Text = "🚫  Deactivate";
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
 
-            this.btnResetPassword.Location = new System.Drawing.Point(460, 210);
+            this.btnResetPassword.Location = new System.Drawing.Point(520, 210);
             this.btnResetPassword.Name = "btnResetPassword";
-            this.btnResetPassword.Size = new System.Drawing.Size(130, 36);
-            this.btnResetPassword.Text = "Reset Password";
+            this.btnResetPassword.Size = new System.Drawing.Size(160, 36);
+            this.btnResetPassword.Text = "🔐  Reset Password";
             this.btnResetPassword.Click += new System.EventHandler(this.btnResetPassword_Click);
 
-            this.btnClear.Location = new System.Drawing.Point(600, 210);
+            this.btnClear.Location = new System.Drawing.Point(690, 210);
             this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(100, 36);
-            this.btnClear.Text = "Clear";
+            this.btnClear.Size = new System.Drawing.Size(110, 36);
+            this.btnClear.Text = "🧹  Clear";
             this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
 
             // grid
